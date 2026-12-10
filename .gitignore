@@ -1,0 +1,9 @@
+# 原始高清图片（259MB，仅制作存档，网站不引用；网页使用 photos-web/ 下的压缩版本）
+photos/
+
+# 本地与部署工具产物
+.vercel
+node_modules
+*.zip
+.DS_Store
+Thumbs.db
