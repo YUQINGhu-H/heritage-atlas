@@ -38,15 +38,17 @@ python -m http.server 8080
 
 ## 部署
 
-Vercel 导入本仓库后无需任何构建配置：
+线上地址：<https://heritage-atlas-seven.vercel.app>
 
-- Framework Preset：Other
-- Build Command：留空
-- Output Directory：留空（站点文件位于仓库根目录）
-- Install Command：留空
-- 环境变量：无
+- 平台：Vercel（静态托管，无需构建）
+- Framework Preset：Other；Build Command / Output Directory / Install Command 均留空
+- 环境变量：无（站点不读取任何密钥）
+- 自动发布：`.github/workflows/deploy.yml`，推送到 `main` 即调用 Vercel CLI 发布生产环境
+- 所需仓库密钥：`VERCEL_TOKEN`、`VERCEL_ORG_ID`、`VERCEL_PROJECT_ID`
 
 `vercel.json` 已配置静态托管、`cleanUrls`，以及图片长缓存、`data.js` 协商缓存和基础安全响应头。
+
+> Token 到期或轮换后，在 GitHub 仓库 Settings → Secrets and variables → Actions 更新 `VERCEL_TOKEN` 即可，无需改动代码。
 
 ## 更新方式
 
